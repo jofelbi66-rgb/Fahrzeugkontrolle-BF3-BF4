@@ -245,14 +245,6 @@ let lastPdfDriver = '';
             <span>Fahrer/in *</span>
             <input id="inOp" placeholder="Fahrer/in">
         </label>
-        <label>
-            <span>Zugmaschine *</span>
-            <input id="inTr" placeholder="z. B. DN-AB 1234">
-        </label>
-        <label>
-            <span>Auflieger/Modul *</span>
-            <input id="inTl" placeholder="…">
-        </label>
         <label><span>Fahrzeugtyp *</span><select id="inVehicleType" required><option value="">Bitte wählen</option><option value="BF3">BF3</option><option value="BF4">BF4</option></select></label>
         <label><span>Kilometerstand *</span><input id="inKm" type="number" min="0" step="1" inputmode="numeric" placeholder="z. B. 125000" required></label>
       <label class="grid-col-span-2">
@@ -262,28 +254,6 @@ let lastPdfDriver = '';
 <label class="grid-col-span-2">
   <span>Zielort</span>
   <input id="inZiel" placeholder="manuell eingeben">
-</label>
-
-
-        <!-- NEU: Fahrtart -->
-        <label>
-            <span>Fahrtart *</span>
-            <select id="inTripType" required>
-                <option value="">Bitte wählen</option>
-                <option value="Lastfahrt">Lastfahrt</option>
-                <option value="Leerfahrt">Leerfahrt</option>
-            </select>
-        </label>
-
-        <!-- NEU: Los -->
-      <label>
-    <span>Los (optional)</span>
-    <select id="inLot">
-        <option value="">kein Los ausgewählt</option>
-        <option value="Los 4.1">Los 4.1</option>
-        <option value="Los 4.2">Los 4.2</option>
-    </select>
-     <small style="color:#666;">Zwingend im Projekt SüdLink</small>   
 </label>
 
 
@@ -480,13 +450,9 @@ function validateBeforeSend() {
   // Grunddaten aus der Maske
   const dt   = document.getElementById('inDate')?.value.trim() || '';
   const drv  = document.getElementById('inOp')  ?.value.trim() || '';
-  const trk  = document.getElementById('inTr')  ?.value.trim() || '';
-  const tlr  = document.getElementById('inTl')  ?.value.trim() || '';
 
   if (!dt)  errors.push('• Datum/Uhrzeit');
   if (!drv) errors.push('• Fahrer/in');
-  if (!trk) errors.push('• Zugmaschine');
-  if (!tlr) errors.push('• Auflieger/Modul');
 
   // Pflicht-Checkpunkte (items mit req === true)
   const missingChecks = items
@@ -558,7 +524,6 @@ doc.setFontSize(9);                               // vorher 11
 line(`Datum/Uhrzeit: ${dtDisplay}`);
 
 line(`Fahrer/in: ${document.getElementById('inOp')?.value || ''}`);
-line(`Zugmaschine: ${document.getElementById('inTr')?.value || ''} | Auflieger/Modul: ${document.getElementById('inTl')?.value || ''}`);
 line(`Fahrzeugtyp: ${document.getElementById('inVehicleType')?.value || ''} | Kilometerstand: ${document.getElementById('inKm')?.value || ''} km`);
 
 const startVal = document.getElementById('inLoc')?.value || '';
@@ -568,11 +533,10 @@ line(`Startort: ${startVal || ''} | Zielort: ${zielVal || ''}`);
 
 
 // NEU: Fahrtart & Los
-const tripTypeVal = document.getElementById('inTripType')?.value || '';
+const tripTypeVal = '' || '';
 
 
-const lotVal = document.getElementById('inLot')?.value || '';
-line(`Fahrtart: ${tripTypeVal || ''} | Los: ${lotVal || ''}`);
+const lotVal = '' || '';
 
 
 if (state.geo) {
@@ -941,19 +905,9 @@ function validateBeforeSend() {
   // Grunddaten
   const dt   = document.getElementById('inDate')?.value.trim() || '';
   const drv  = document.getElementById('inOp')  ?.value.trim() || '';
-  const trk  = document.getElementById('inTr')  ?.value.trim() || '';
-  const tlr  = document.getElementById('inTl')  ?.value.trim() || '';
-  
-const tpt = document.getElementById('inTripType')?.value.trim() || '';
-const lot = document.getElementById('inLot')?.value.trim() || '';
 
   if (!dt)  errors.push('• Datum/Uhrzeit');
   if (!drv) errors.push('• Fahrer/in');
-  if (!trk) errors.push('• Zugmaschine');
-  if (!tlr) errors.push('• Auflieger/Modul');
-  if (!tpt) errors.push('• Fahrtart');
-
-
 
   // Pflicht-Checkpunkte (items mit req === true)
   const missingChecks = items
@@ -1014,11 +968,9 @@ const dtMail = dateField && dateField.value
   ? dateField.value
   : formatNowForDisplay();   // Fallback, falls Feld leer
 
-const tr = document.getElementById('inTr')?.value || 'Zugmaschine';
-const tl = document.getElementById('inTl')?.value || 'Auflieger/Modul';
+const tr = '' || 'Zugmaschine';
+const tl = '' || 'Auflieger/Modul';
 const drv = document.getElementById('inOp')?.value || 'Fahrer/in';
-const tpt = document.getElementById('inTripType')?.value || 'Fahrtart';
-const lot = document.getElementById('inLot')     ?.value || 'Los';
     
 
 
@@ -1075,12 +1027,12 @@ const body = lines.join('\n');  // <-- ab hier gibt es "body"
 
 // Zusatzinfos für die HTML-Mail an GAS
 const driverName = document.getElementById('inOp')?.value || '';
-const truck      = document.getElementById('inTr')?.value || '';
-const trailer    = document.getElementById('inTl')?.value || '';
+const truck      = '' || '';
+const trailer    = '' || '';
 const vehicleType = document.getElementById('inVehicleType')?.value || '';
 const mileage = document.getElementById('inKm')?.value || '';
 const location   = document.getElementById('inLoc')?.value || '';
-const tripType   = document.getElementById('inTripType')?.value || '';
+const tripType   = '' || '';
 
 
 // Body um Fahrzeugdaten erweitern
@@ -1090,12 +1042,8 @@ const extraInfoLines = [
     '',
     '--- Fahrzeugdaten ---',
     `Fahrer/in:       ${driverName}`,
-    `Zugmaschine:     ${truck}`,
-    `Auflieger/Modul: ${trailer}`,
     `Startort:        ${location}`,
     `Zielort:         ${zielort}`,
-
-    `Fahrtart:        ${tripType}`
     `Fahrzeugtyp:       ${vehicleType}`,
     `Kilometerstand:    ${mileage} km`,
 ];
