@@ -902,7 +902,8 @@ async function onMail(){
   const tripType = '';
   const tpt = '';
  // NEU: erst prüfen, ob alles ausgefüllt ist
-  if (!validateBeforeSend()) return; 
+  if (!validateBeforeSend()) return;
+  if (!state.sig) { alert('Bitte zuerst die Unterschrift erfassen und mit „Übernehmen“ speichern.'); return; } 
   try{
     const RELAY_URL = 'https://script.google.com/macros/s/AKfycbzIF_osHkpbuN6YjF8gOkkRxTQndRTO-i_GQJDaqeMw5k87fMqOGldgEOeLklS934sa/exec';
     const s = document.getElementById('status'); if (s) s.textContent = 'Erzeuge PDF …';
