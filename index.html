@@ -438,11 +438,13 @@ function validateBeforeSend() {
   const drv  = document.getElementById('inOp')  ?.value.trim() || '';
   const veh  = document.getElementById('inVehicle')?.value.trim() || '';
   const km   = document.getElementById('inKm')?.value.trim() || '';
+  const loc  = document.getElementById('inLoc')?.value.trim() || '';
 
   if (!dt)  errors.push('• Datum/Uhrzeit');
   if (!drv) errors.push('• Fahrer/in');
   if (!veh) errors.push('• Fahrzeug/Kennzeichen');
   if (!km) errors.push('• Kilometerstand');
+  if (!loc) errors.push('• Ort');
 
   // Pflicht-Checkpunkte (items mit req === true)
   const missingChecks = items
@@ -500,7 +502,7 @@ function buildPdf() {
       y = Math.max(y, 22);
     }
   } catch (_) {}
-const line(txt,bold=false)=>{ doc.setFont('helvetica', bold?'bold':'normal'); doc.text(String(txt||''), m, y); y+=6; };
+const line=(txt,bold=false)=>{ doc.setFont('helvetica', bold?'bold':'normal'); doc.text(String(txt||''), m, y); y+=6; };
 
 // Kopf
 doc.setFont('helvetica', 'bold');
