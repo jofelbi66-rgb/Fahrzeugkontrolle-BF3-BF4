@@ -886,6 +886,7 @@ const blobToBase64 = blob => new Promise((res,rej)=>{ const r=new FileReader(); 
   function onPdf(){
   // NEU: erst prüfen, ob alles ausgefüllt ist
   if (!validateBeforeSend()) return;
+  if (!state.sig) { alert('Bitte zuerst die Unterschrift erfassen und mit „Übernehmen“ speichern.'); return; }
     
   try{
     const blob=buildPdf();
