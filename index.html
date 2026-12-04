@@ -918,6 +918,10 @@ function validateBeforeSend() {
   }catch(err){ alert('PDF-Fehler: '+(err?.message||err)); }
 }
 async function onMail(){
+  // BF3/BF4-App: keine Fahrtart- oder Losdaten
+  const lot = '';
+  const tripType = '';
+  const tpt = '';
  // NEU: erst prüfen, ob alles ausgefüllt ist
   if (!validateBeforeSend()) return; 
   try{
