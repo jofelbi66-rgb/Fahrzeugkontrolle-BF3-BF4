@@ -439,12 +439,14 @@ function validateBeforeSend() {
   const veh  = document.getElementById('inVehicle')?.value.trim() || '';
   const km   = document.getElementById('inKm')?.value.trim() || '';
   const loc  = document.getElementById('inLoc')?.value.trim() || '';
+  const type = document.getElementById('inVehicleType')?.value.trim() || '';
 
   if (!dt)  errors.push('• Datum/Uhrzeit');
   if (!drv) errors.push('• Fahrer/in');
   if (!veh) errors.push('• Fahrzeug/Kennzeichen');
   if (!km) errors.push('• Kilometerstand');
   if (!loc) errors.push('• Ort');
+  if (!type) errors.push('• Fahrzeugtyp (BF3/BF4)');
 
   // Pflicht-Checkpunkte (items mit req === true)
   const missingChecks = items
