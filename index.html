@@ -238,7 +238,7 @@ let lastPdfDriver = '';
             <span>Fahrer/in *</span>
             <input id="inOp" placeholder="Fahrer/in">
         </label>
-        <label><span>Fahrzeugtyp *</span><select id="inVehicleType" required><option value="">Bitte wählen</option><option value="BF3">BF3</option><option value="BF4">BF4</option></select></label>
+        <label><span>Fahrzeug/Kennzeichen *</span><input id="inVehicle" placeholder="z. B. KR-FD4389" required></label>\n        <label><span>Fahrzeugtyp *</span><select id="inVehicleType" required><option value="">Bitte wählen</option><option value="BF3">BF3</option><option value="BF4">BF4</option></select></label>
         <label><span>Kilometerstand *</span><input id="inKm" type="number" min="0" step="1" inputmode="numeric" placeholder="z. B. 125000" required></label>
       <label class="grid-col-span-2">
   <span>Startort</span>
@@ -434,9 +434,13 @@ function validateBeforeSend() {
   // Grunddaten aus der Maske
   const dt   = document.getElementById('inDate')?.value.trim() || '';
   const drv  = document.getElementById('inOp')  ?.value.trim() || '';
+  const veh  = document.getElementById('inVehicle')?.value.trim() || '';
+  const km   = document.getElementById('inKm')?.value.trim() || '';
 
   if (!dt)  errors.push('• Datum/Uhrzeit');
   if (!drv) errors.push('• Fahrer/in');
+  if (!veh) errors.push('• Fahrzeug/Kennzeichen');
+  if (!km) errors.push('• Kilometerstand');
 
   // Pflicht-Checkpunkte (items mit req === true)
   const missingChecks = items
@@ -936,7 +940,7 @@ const dtMail = dateField && dateField.value
   ? dateField.value
   : formatNowForDisplay();   // Fallback, falls Feld leer
 
-const tr = '' || 'Zugmaschine';
+const tr = document.getElementById('inVehicle')?.value.trim() || '(kein Kennzeichen)';
 const tl = '' || 'Auflieger/Modul';
 const drv = document.getElementById('inOp')?.value || 'Fahrer/in';
     
@@ -978,7 +982,7 @@ const subject =
 
 // Dateiname aufräumen (keine Sonderzeichen)
 const safeDate = dtMail.replace(/[^\wäöüÄÖÜß]+/g, '_');
-const filename = `Fahrzeugkontrolle_${tr}_${tl}_${safeDate}.pdf`;
+const filename = `Fahrzeugkontrolle_${tr}_${safeDate}.pdf`;
 
 // Body-Text für die E-Mail: Hauptgruppen + Status
 const lines = items.map(it => {
@@ -995,7 +999,7 @@ const body = lines.join('\n');  // <-- ab hier gibt es "body"
 
 // Zusatzinfos für die HTML-Mail an GAS
 const driverName = document.getElementById('inOp')?.value || '';
-const truck      = '' || '';
+const truck      = document.getElementById('inVehicle')?.value.trim() || '(kein Kennzeichen)';
 const trailer    = '' || '';
 const vehicleType = document.getElementById('inVehicleType')?.value || '';
 const mileage = document.getElementById('inKm')?.value || '';
@@ -1065,7 +1069,13 @@ const payload = {
     lot,
     geoTag,
     checkItems,
-    overallSev      // den hast du weiter oben schon berechnet
+    overallSev,      // den hast du weiter oben schon berechnet
+    kennzeichen: truck,
+    fahrer: driverName,
+    ort: location,
+    datum: dtMail,
+    bemerkung: fullBody,
+    maengel: overallSev === 'Mangel' ? 'Mangel' : ''
 };
 
 
