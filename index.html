@@ -262,15 +262,6 @@ let lastPdfDriver = '';
     <div class="status" id="geoOut" style="margin-top:6px">x</div>
 </section>
 
-   
-    <section>
-      <h2>Logo für Bericht (optional)</h2>
-      <div class="row">
-        <input type="file" id="inLogo" accept="image/*">
-        <span class="help">Einmal auswählen → wird klein gespeichert (PDF bleibt &lt; 200 kB).</span>
-      </div>
-      <div id="logoInfo" class="status"></div>
-    </section>
 
     <section>
       <h2>Checkliste (mit Fotos)</h2>
@@ -501,18 +492,7 @@ function buildPdf() {
   const pageW = doc.internal.pageSize.getWidth();
   const pageH = doc.internal.pageSize.getHeight();
   let y = m;
-
-  // Logo Seite 1
-  try {
-    const domLogo = document.getElementById('felberLogo');
-    if (domLogo && domLogo.complete) {
-      const LOGO_W=32, LOGO_H=12, Y_LOGO=6, X_LOGO=pageW - m - LOGO_W;
-      doc.addImage(domLogo,'PNG',X_LOGO,Y_LOGO,LOGO_W,LOGO_H);
-      y = Math.max(y, Y_LOGO + LOGO_H + 8);
-    }
-  } catch(_) {}
-
-  const line=(txt,bold=false)=>{ doc.setFont('helvetica', bold?'bold':'normal'); doc.text(String(txt||''), m, y); y+=6; };
+const line=(txt,bold=false)=>{ doc.setFont('helvetica', bold?'bold':'normal'); doc.text(String(txt||''), m, y); y+=6; };
 
 // Kopf
 doc.setFont('helvetica', 'bold');
@@ -1447,10 +1427,6 @@ if (btnGeo && typeof window.onGeo === 'function') {
   btnGeo.addEventListener('click', window.onGeo);
 }
 
-const inLogo = document.getElementById('inLogo');
-if (inLogo && typeof window.onLogoPick === 'function') {
-  inLogo.addEventListener('change', window.onLogoPick);
-}
 
   // Pflicht: Checkliste zeichnen
   renderChecklist();
