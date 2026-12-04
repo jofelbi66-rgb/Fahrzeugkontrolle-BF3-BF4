@@ -199,6 +199,7 @@ let lastPdfDriver = '';
   </style>
 </head>
 <body>
+  <img id="felberLogo" src="https://jofelbi66-rgb.github.io/Fahrzeugkontrolle/felbermayr_logo.png?v=7" alt="Felbermayr Logo" style="display:none" crossorigin="anonymous">
 <header>
     <div class="wrap row" style="justify-content:space-between">
       <h1>Fahrzeugkontrolle – Begleitfahrzeug BF3/BF4</h1>
@@ -489,7 +490,16 @@ function buildPdf() {
   const pageW = doc.internal.pageSize.getWidth();
   const pageH = doc.internal.pageSize.getHeight();
   let y = m;
-const line=(txt,bold=false)=>{ doc.setFont('helvetica', bold?'bold':'normal'); doc.text(String(txt||''), m, y); y+=6; };
+  // Festes Felbermayr-Logo im PDF – ohne Auswahlfeld
+  try {
+    const logo = document.getElementById('felberLogo');
+    if (logo && logo.complete) {
+      const logoW = 32, logoH = 12;
+      doc.addImage(logo, 'PNG', pageW - m - logoW, 6, logoW, logoH);
+      y = Math.max(y, 22);
+    }
+  } catch (_) {}
+const line(txt,bold=false)=>{ doc.setFont('helvetica', bold?'bold':'normal'); doc.text(String(txt||''), m, y); y+=6; };
 
 // Kopf
 doc.setFont('helvetica', 'bold');
