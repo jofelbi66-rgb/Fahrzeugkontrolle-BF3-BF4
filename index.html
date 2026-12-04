@@ -1219,7 +1219,7 @@ function renderChecklist(){
   const groups = [...new Set(activeItems.map(i => i.sec))];
   groups.forEach(sec=>{
     host.insertAdjacentHTML('beforeend', `<div style="font-weight:700;margin:6px 0">${sec}</div>`);
-    activeItems.filter(i=>i.sec===sec).forEach(it=>{
+    activeItems.filter(i=>i.sec===sec).forEach(it=>{ if (it.id==='d4' && document.getElementById('inVehicleType')?.value !== 'BF4') return;
       const card = document.createElement('div');
       card.className = 'card';
      card.innerHTML = `
