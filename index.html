@@ -815,15 +815,6 @@ if (y2 + h + bottomMargin > pageH2) {
     }
   });
 });
-
-  // Logo auf Folgeseiten
-  try {
-    const domLogo = document.getElementById('felberLogo');
-    if (domLogo && domLogo.complete) {
-      const LOGO_W=28, LOGO_H=10.5, Y_LOGO=6, X_LOGO=pageW - m - LOGO_W;
-      for(let i=2;i<=doc.getNumberOfPages();i++){ doc.setPage(i); doc.addImage(domLogo,'PNG',X_LOGO,Y_LOGO,LOGO_W,LOGO_H); }
-    }
-  } catch(_) {}
 // ------------------------------------------------------
 // ------------------------------------------------------
 // ------------------------------------------------------
