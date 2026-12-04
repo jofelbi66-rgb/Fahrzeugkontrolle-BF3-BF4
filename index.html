@@ -220,7 +220,7 @@ let lastPdfDriver = '';
       <h2>Empfänger / Versand</h2>
       <div class="grid grid-2">
         <label><span>Dispo-E-Mail</span>
-          <input id="inDispo" value="Dispo-Memmingen@felbermayr.cc" disabled>
+          <input id="inDispo" value="j.jansen@felbermayr.cc" disabled>
         </label>
         <label><span>CC (optional)</span><input id="inCc" placeholder="cc@firma.de"></label>
       </div>
@@ -1033,7 +1033,7 @@ const checkItems = lines;
     const pdfBlob = buildPdf();
     const base64  = await blobToBase64(pdfBlob);
     // Empfänger
-    const to  = 'Dispo-Memmingen@felbermayr.cc';
+    const to  = 'j.jansen@felbermayr.cc';
     const cc  = (document.getElementById('inCc') ?.value || '').trim();
     const bcc = (document.getElementById('inBcc')?.value || '').trim();
 
